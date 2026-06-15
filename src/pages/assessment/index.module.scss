@@ -1,0 +1,411 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  padding: $spacing-lg $page-padding calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+.scoreGauge {
+  background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  color: $color-text-white;
+  margin-bottom: $spacing-lg;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -100rpx;
+    right: -100rpx;
+    width: 300rpx;
+    height: 300rpx;
+    background: radial-gradient(circle, rgba($color-ice, 0.3), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .gaugeHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    z-index: 1;
+
+    .gaugeTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      opacity: 0.9;
+    }
+  }
+
+  .gaugeBody {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: $spacing-lg;
+    position: relative;
+    z-index: 1;
+
+    .scoreMain {
+      display: flex;
+      align-items: baseline;
+
+      .scoreNum {
+        font-size: 96rpx;
+        font-weight: $font-weight-bold;
+        line-height: 1;
+      }
+
+      .scoreMax {
+        font-size: $font-size-xl;
+        opacity: 0.5;
+        margin-left: $spacing-xs;
+      }
+    }
+
+    .levelBadge {
+      padding: $spacing-sm $spacing-lg;
+      border-radius: $radius-round;
+      font-size: $font-size-md;
+      font-weight: $font-weight-bold;
+      text-align: center;
+    }
+  }
+
+  .gaugeBar {
+    margin-top: $spacing-lg;
+    position: relative;
+    z-index: 1;
+    height: 12rpx;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: $radius-round;
+    overflow: hidden;
+
+    .gaugeFill {
+      height: 100%;
+      border-radius: $radius-round;
+      transition: width 0.5s ease;
+    }
+  }
+
+  .gaugeLabels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: $spacing-sm;
+    position: relative;
+    z-index: 1;
+
+    Text {
+      font-size: $font-size-xs;
+      opacity: 0.6;
+    }
+  }
+}
+
+.section {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  align-items: center;
+
+  .titleDot {
+    width: 8rpx;
+    height: 32rpx;
+    background: linear-gradient(180deg, $color-primary, $color-ice);
+    border-radius: $radius-round;
+    margin-right: $spacing-sm;
+  }
+}
+
+.selectorGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-sm;
+}
+
+.colorOption {
+  aspect-ratio: 1;
+  border-radius: $radius-md;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3rpx solid transparent;
+  transition: all $transition-base;
+  position: relative;
+
+  &.active {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 4rpx rgba($color-primary, 0.15);
+    transform: scale(1.02);
+
+    &::after {
+      content: '✓';
+      position: absolute;
+      top: $spacing-xs;
+      right: $spacing-xs;
+      width: 32rpx;
+      height: 32rpx;
+      background: $color-primary;
+      color: white;
+      border-radius: 50%;
+      font-size: 20rpx;
+      line-height: 32rpx;
+      text-align: center;
+    }
+  }
+
+  .colorBlock {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: $radius-md;
+    margin-bottom: $spacing-xs;
+    border: 2rpx solid rgba(0, 0, 0, 0.1);
+  }
+
+  .colorName {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+  }
+}
+
+.optionRow {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.optionItem {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+
+  &.active {
+    background: linear-gradient(135deg, rgba($color-primary, 0.1), rgba($color-ice, 0.1));
+    border-color: $color-primary;
+
+    .optionCheck {
+      background: $color-primary;
+      border-color: $color-primary;
+
+      &::after {
+        opacity: 1;
+      }
+    }
+  }
+
+  .optionCheck {
+    width: 36rpx;
+    height: 36rpx;
+    border-radius: 50%;
+    border: 3rpx solid $color-border;
+    margin-right: $spacing-md;
+    position: relative;
+    transition: all $transition-base;
+    flex-shrink: 0;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16rpx;
+      height: 16rpx;
+      background: white;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity $transition-base;
+    }
+  }
+
+  .optionContent {
+    flex: 1;
+
+    .optionLabel {
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      font-weight: $font-weight-medium;
+    }
+
+    .optionDesc {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-top: 4rpx;
+    }
+  }
+}
+
+.sliderWrap {
+  padding: $spacing-sm 0;
+
+  .sliderValue {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+
+    .valNum {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+
+    .valUnit {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      align-self: center;
+    }
+  }
+}
+
+.zoneSection {
+  margin-top: $spacing-md;
+}
+
+.zoneTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+
+  .zoneCount {
+    margin-left: $spacing-sm;
+    padding: 4rpx $spacing-sm;
+    border-radius: $radius-round;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.zoneCard {
+  display: flex;
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  margin-bottom: $spacing-sm;
+  border-left: 6rpx solid;
+
+  .zoneInfo {
+    flex: 1;
+
+    .zoneName {
+      font-size: $font-size-md;
+      font-weight: $font-weight-medium;
+      color: $color-text-primary;
+    }
+
+    .zoneDesc {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-top: 4rpx;
+    }
+
+    .zonePos {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      margin-top: $spacing-xs;
+    }
+  }
+
+  .severityBadge {
+    align-self: flex-start;
+    padding: 6rpx $spacing-sm;
+    border-radius: $radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: white;
+  }
+}
+
+.selectPicker {
+  .pickerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md $spacing-lg;
+    background: $color-bg-page;
+    border-radius: $radius-md;
+
+    .pickerLabel {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+
+    .pickerValue {
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      font-weight: $font-weight-medium;
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+.metricCard {
+  padding: $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+
+  .metricLabel {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    margin-bottom: $spacing-xs;
+  }
+
+  .metricValue {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    display: flex;
+    align-items: baseline;
+
+    .metricUnit {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-left: 4rpx;
+      font-weight: $font-weight-normal;
+    }
+  }
+}
+
+.saveBtn {
+  @include button-reset;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-ice 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  width: 100%;
+  margin-top: $spacing-lg;
+  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.35);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}

@@ -1,0 +1,393 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  padding: $spacing-lg $page-padding calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+.topAlert {
+  background: linear-gradient(135deg, #DC2626 0%, #F97316 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  color: $color-text-white;
+  margin-bottom: $spacing-lg;
+  box-shadow: 0 12rpx 40rpx rgba(220, 38, 38, 0.35);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -80rpx;
+    right: -80rpx;
+    width: 280rpx;
+    height: 280rpx;
+    background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .alertTop {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    position: relative;
+    z-index: 1;
+    margin-bottom: $spacing-md;
+
+    .alertIcon {
+      width: 64rpx;
+      height: 64rpx;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32rpx;
+      animation: shake 0.8s infinite;
+    }
+
+    .alertTitle {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+    }
+
+    .alertBadge {
+      margin-left: auto;
+      padding: 8rpx $spacing-md;
+      background: rgba(255,255,255,0.25);
+      border-radius: $radius-round;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  .alertStats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-sm;
+    position: relative;
+    z-index: 1;
+
+    .as {
+      text-align: center;
+      padding: $spacing-sm;
+      background: rgba(255,255,255,0.15);
+      border-radius: $radius-md;
+
+      .asVal {
+        font-size: 36rpx;
+        font-weight: $font-weight-bold;
+        line-height: 1.2;
+      }
+
+      .asLbl {
+        font-size: $font-size-xs;
+        opacity: 0.9;
+        margin-top: 4rpx;
+      }
+    }
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+.section {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  align-items: center;
+
+  .titleDot {
+    width: 8rpx;
+    height: 32rpx;
+    background: linear-gradient(180deg, $color-primary, $color-ice);
+    border-radius: $radius-round;
+    margin-right: $spacing-sm;
+  }
+}
+
+.timeline {
+  position: relative;
+  padding: $spacing-sm 0;
+  margin: $spacing-md 0;
+
+  .timeLabels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+
+    .timeLbl {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .timeBar {
+    height: 32rpx;
+    border-radius: $radius-round;
+    background: $color-bg-page;
+    position: relative;
+    overflow: hidden;
+
+    .meltRange {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: $radius-round;
+      background: linear-gradient(90deg, #FDE68A, #F97316, #DC2626);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .meltLabel {
+        font-size: 20rpx;
+        color: white;
+        font-weight: $font-weight-bold;
+        text-shadow: 0 1rpx 3rpx rgba(0,0,0,0.4);
+        white-space: nowrap;
+      }
+    }
+
+    .nowMark {
+      position: absolute;
+      top: -4rpx;
+      bottom: -4rpx;
+      width: 6rpx;
+      background: #1D4ED8;
+      border-radius: $radius-xs;
+      box-shadow: 0 0 0 4rpx rgba(29, 78, 216, 0.2);
+
+      &::after {
+        content: '现在';
+        position: absolute;
+        top: -28rpx;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 18rpx;
+        color: #1D4ED8;
+        font-weight: $font-weight-semibold;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .timeLegend {
+    display: flex;
+    justify-content: space-between;
+    margin-top: $spacing-sm;
+
+    .lgItem {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      display: flex;
+      align-items: center;
+      gap: 6rpx;
+
+      .lgDot {
+        width: 12rpx;
+        height: 12rpx;
+        border-radius: 50%;
+      }
+    }
+  }
+}
+
+.warningCard {
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  border: 2rpx solid;
+  position: relative;
+  overflow: hidden;
+  transition: all $transition-base;
+
+  &.level-normal {
+    background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
+    border-color: #10B98133;
+  }
+  &.level-attention {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border-color: #F59E0B33;
+  }
+  &.level-warning {
+    background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+    border-color: #F9731633;
+  }
+  &.level-danger {
+    background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+    border-color: #EF444433;
+  }
+  &.level-critical {
+    background: linear-gradient(135deg, #FEF2F2 0%, #FECACA 100%);
+    border-color: #DC262655;
+    box-shadow: 0 6rpx 24rpx rgba(220, 38, 38, 0.18);
+  }
+
+  .wcTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-md;
+
+    .wcName {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      flex: 1;
+      @include text-ellipsis;
+    }
+
+    .wcLevel {
+      padding: 8rpx $spacing-md;
+      border-radius: $radius-round;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      color: white;
+      flex-shrink: 0;
+    }
+  }
+
+  .wcMetrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-xs;
+    margin-bottom: $spacing-md;
+
+    .wm {
+      text-align: center;
+
+      .wmVal {
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        color: $color-text-primary;
+        line-height: 1.2;
+      }
+
+      .wmLbl {
+        font-size: 20rpx;
+        color: $color-text-tertiary;
+        margin-top: 4rpx;
+      }
+    }
+  }
+
+  .wcWindow {
+    padding: $spacing-sm $spacing-md;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: $radius-md;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+
+    .wLabel {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+    }
+
+    .wRange {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+    }
+  }
+
+  .wcRisk {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-sm;
+
+    .riskFlag {
+      padding: 6rpx $spacing-sm;
+      border-radius: $radius-xs;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      color: white;
+    }
+
+    .riskText {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+    }
+  }
+
+  .wcActions {
+    margin-top: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 2rpx dashed rgba(0, 0, 0, 0.08);
+
+    .actTitle {
+      font-size: $font-size-xs;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-sm;
+      display: flex;
+      align-items: center;
+      gap: 6rpx;
+    }
+
+    .actList {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xs;
+
+      .actItem {
+        font-size: $font-size-xs;
+        color: $color-text-secondary;
+        padding-left: $spacing-md;
+        position: relative;
+
+        &::before {
+          content: '▸';
+          position: absolute;
+          left: 0;
+          top: 0;
+          color: $color-primary;
+          font-weight: $font-weight-bold;
+        }
+      }
+    }
+  }
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.summaryBox {
+  padding: $spacing-lg;
+  border-radius: $radius-md;
+  background: $color-bg-page;
+  text-align: center;
+
+  .sbVal {
+    font-size: 44rpx;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    line-height: 1;
+  }
+
+  .sbLbl {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    margin-top: 8rpx;
+  }
+}

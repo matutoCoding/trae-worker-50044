@@ -1,0 +1,369 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  padding: $spacing-lg $page-padding calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+.summaryCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-ice 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+  color: $color-text-white;
+  margin-bottom: $spacing-lg;
+  box-shadow: 0 8rpx 32rpx rgba(37, 99, 235, 0.3);
+
+  .summaryTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-lg;
+
+    .summaryTitle {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      opacity: 0.95;
+    }
+
+    .bomberCount {
+      padding: 8rpx $spacing-md;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: $radius-round;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .summaryMetrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $spacing-sm;
+
+    .metric {
+      text-align: center;
+
+      .metricVal {
+        font-size: 40rpx;
+        font-weight: $font-weight-bold;
+        line-height: 1.1;
+      }
+
+      .metricUnit {
+        font-size: $font-size-xs;
+        opacity: 0.8;
+        margin-top: 4rpx;
+      }
+    }
+  }
+}
+
+.section {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  align-items: center;
+
+  .titleDot {
+    width: 8rpx;
+    height: 32rpx;
+    background: linear-gradient(180deg, $color-primary, $color-ice);
+    border-radius: $radius-round;
+    margin-right: $spacing-sm;
+  }
+}
+
+.selectPicker {
+  .pickerHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $spacing-md $spacing-lg;
+    background: $color-bg-page;
+    border-radius: $radius-md;
+
+    .pickerLabel {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+
+    .pickerValue {
+      font-size: $font-size-md;
+      color: $color-text-primary;
+      font-weight: $font-weight-medium;
+      display: flex;
+      align-items: center;
+    }
+  }
+}
+
+.paramGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  margin-top: $spacing-md;
+}
+
+.paramCard {
+  padding: $spacing-lg;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+
+  .paramLabel {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    margin-bottom: 4rpx;
+  }
+
+  .paramValue {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    display: flex;
+    align-items: baseline;
+
+    .paramUnit {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-left: 4rpx;
+      font-weight: $font-weight-normal;
+    }
+  }
+
+  .paramSub {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    margin-top: 4rpx;
+  }
+}
+
+.sliderWrap {
+  padding: $spacing-sm 0 0;
+
+  .sliderValue {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+
+    .valNum {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+
+    .valUnit {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      align-self: center;
+    }
+  }
+}
+
+.visualizer {
+  position: relative;
+  width: 100%;
+  height: 600rpx;
+  background: linear-gradient(180deg, rgba($color-ice-light, 0.2) 0%, rgba($color-primary-light, 0.08) 100%);
+  border-radius: $radius-lg;
+  border: 2rpx solid $color-border;
+  overflow: hidden;
+  margin-bottom: $spacing-md;
+
+  .iceWall {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40rpx,
+        rgba(255, 255, 255, 0.08) 40rpx,
+        rgba(255, 255, 255, 0.08) 42rpx
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 60rpx,
+        rgba($color-ice, 0.15) 60rpx,
+        rgba($color-ice, 0.15) 62rpx
+      );
+  }
+
+  .scaleBar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 60rpx;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: $spacing-sm 0;
+    background: rgba($color-primary-dark, 0.1);
+    border-right: 2rpx solid rgba($color-primary, 0.2);
+
+    .scaleMark {
+      font-size: $font-size-xs;
+      color: $color-primary-dark;
+      text-align: center;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .point {
+    position: absolute;
+    width: 64rpx;
+    height: 64rpx;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+
+    .pointCircle {
+      width: 64rpx;
+      height: 64rpx;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-bold;
+      color: white;
+      box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.25);
+      border: 3rpx solid white;
+      transition: all $transition-base;
+
+      &.bomber {
+        background: linear-gradient(135deg, $color-success 0%, #059669 100%);
+      }
+
+      &.ok {
+        background: linear-gradient(135deg, $color-primary 0%, $color-ice 100%);
+      }
+
+      &.weak {
+        background: linear-gradient(135deg, $color-warning 0%, #EA580C 100%);
+      }
+
+      &.danger {
+        background: linear-gradient(135deg, $color-error 0%, #B91C1C 100%);
+        animation: pulse 1.5s infinite;
+      }
+    }
+
+    .pointLabel {
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      transform: translateX(-50%);
+      margin-top: 8rpx;
+      font-size: 20rpx;
+      font-weight: $font-weight-semibold;
+      padding: 2rpx 8rpx;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: $radius-xs;
+      white-space: nowrap;
+      color: $color-text-primary;
+      box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.pointList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.pointItem {
+  padding: $spacing-md;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  border-left: 6rpx solid;
+
+  .pointHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-sm;
+
+    .pointIdx {
+      font-size: $font-size-md;
+      font-weight: $font-weight-bold;
+      color: $color-text-primary;
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .tag {
+        font-size: $font-size-xs;
+        padding: 4rpx $spacing-sm;
+        border-radius: $radius-xs;
+        color: white;
+        font-weight: $font-weight-semibold;
+      }
+
+      .tagBomber { background: $color-success; }
+      .tagOk { background: $color-primary; }
+      .tagWeak { background: $color-warning; }
+      .tagDanger { background: $color-error; }
+    }
+
+    .pointHeight {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+      font-weight: $font-weight-medium;
+    }
+  }
+
+  .pointDetails {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $spacing-sm;
+
+    .detail {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+
+      .detailVal {
+        color: $color-text-secondary;
+        font-weight: $font-weight-medium;
+        margin-left: 4rpx;
+      }
+
+      .good { color: $color-success; font-weight: $font-weight-semibold; }
+      .warn { color: $color-warning; font-weight: $font-weight-semibold; }
+      .bad { color: $color-error; font-weight: $font-weight-semibold; }
+    }
+  }
+}
+
+.regenBtn {
+  @include button-reset;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-ice 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  width: 100%;
+  margin-top: $spacing-lg;
+  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.35);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}

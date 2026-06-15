@@ -1,0 +1,293 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  padding: $spacing-lg $page-padding calc(#{$spacing-lg} + env(safe-area-inset-bottom));
+  min-height: 100vh;
+}
+
+.heroCard {
+  background: linear-gradient(135deg, $color-primary 0%, $color-ice 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  color: $color-text-white;
+  margin-bottom: $spacing-lg;
+  box-shadow: 0 8rpx 32rpx rgba(37, 99, 235, 0.3);
+
+  .heroTitle {
+    font-size: $font-size-xxl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-sm;
+  }
+
+  .heroSub {
+    font-size: $font-size-md;
+    opacity: 0.9;
+  }
+
+  .heroStats {
+    display: flex;
+    justify-content: space-between;
+    margin-top: $spacing-lg;
+
+    .statItem {
+      text-align: center;
+
+      .statNum {
+        font-size: $font-size-xxl;
+        font-weight: $font-weight-bold;
+      }
+
+      .statLabel {
+        font-size: $font-size-xs;
+        opacity: 0.85;
+        margin-top: 4rpx;
+      }
+    }
+  }
+}
+
+.section {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+}
+
+.sectionTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+  display: flex;
+  align-items: center;
+
+  .titleDot {
+    width: 8rpx;
+    height: 32rpx;
+    background: linear-gradient(180deg, $color-primary, $color-ice);
+    border-radius: $radius-round;
+    margin-right: $spacing-sm;
+  }
+}
+
+.formField {
+  margin-bottom: $spacing-lg;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.fieldLabel {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  margin-bottom: $spacing-sm;
+  font-weight: $font-weight-medium;
+}
+
+.fieldInput {
+  height: 80rpx;
+  background: $color-bg-page;
+  border-radius: $radius-md;
+  padding: 0 $spacing-lg;
+  font-size: $font-size-md;
+  color: $color-text-primary;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+  display: flex;
+  align-items: center;
+
+  &:focus-within {
+    border-color: $color-primary;
+    background: $color-bg-card;
+  }
+}
+
+.inputInner {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: $font-size-md;
+}
+
+.fieldUnit {
+  color: $color-text-tertiary;
+  font-size: $font-size-sm;
+  margin-left: $spacing-sm;
+}
+
+.sliderWrap {
+  padding: $spacing-sm 0;
+
+  .sliderValue {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: $spacing-sm;
+
+    .valNum {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+    }
+
+    .valUnit {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      align-self: center;
+    }
+  }
+}
+
+.orientGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-sm;
+}
+
+.orientItem {
+  height: 72rpx;
+  border-radius: $radius-md;
+  background: $color-bg-page;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  border: 2rpx solid transparent;
+  transition: all $transition-base;
+
+  &.active {
+    background: linear-gradient(135deg, rgba($color-primary, 0.15), rgba($color-ice, 0.15));
+    border-color: $color-primary;
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.waterfallList {
+  margin-top: $spacing-lg;
+}
+
+.wfCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  .wfImage {
+    width: 100%;
+    height: 280rpx;
+    background: $color-bg-hover;
+
+    Image {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .wfContent {
+    padding: $spacing-lg;
+
+    .wfName {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      margin-bottom: $spacing-xs;
+    }
+
+    .wfLoc {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+      margin-bottom: $spacing-md;
+      display: flex;
+      align-items: center;
+    }
+
+    .wfMeta {
+      display: flex;
+      gap: $spacing-md;
+      flex-wrap: wrap;
+
+      .metaTag {
+        padding: 8rpx $spacing-sm;
+        border-radius: $radius-sm;
+        background: $color-bg-tag;
+        font-size: $font-size-xs;
+        color: $color-primary-dark;
+      }
+    }
+  }
+}
+
+.submitBtn {
+  @include button-reset;
+  height: $button-height-lg;
+  background: linear-gradient(135deg, $color-primary 0%, $color-ice 100%);
+  color: $color-text-white;
+  border-radius: $radius-button;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  width: 100%;
+  margin-top: $spacing-lg;
+  box-shadow: 0 8rpx 24rpx rgba(37, 99, 235, 0.35);
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.photoUpload {
+  display: flex;
+  gap: $spacing-sm;
+  flex-wrap: wrap;
+  margin-top: $spacing-md;
+}
+
+.photoItem {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: $radius-md;
+  overflow: hidden;
+  position: relative;
+
+  Image {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.photoAdd {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: $radius-md;
+  background: $color-bg-page;
+  border: 2rpx dashed $color-border;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-tertiary;
+  font-size: $font-size-xs;
+  gap: $spacing-xs;
+
+  .addIcon {
+    width: 48rpx;
+    height: 48rpx;
+    border-radius: 50%;
+    background: $color-bg-tag;
+    color: $color-primary;
+    font-size: 32rpx;
+    line-height: 48rpx;
+    text-align: center;
+  }
+}
